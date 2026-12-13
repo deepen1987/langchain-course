@@ -1,0 +1,8 @@
+flowchart LR
+    S([Start]) --> A[Agent<br/>LLM decides next step]
+    A -->|tool call| T[Act<br/>run the tool]
+    T -->|observation| A
+    A -->|no tool call| E([End])
+    ST[(Shared state<br/>messages and data)]
+    A -.->|read / update| ST
+    T -.->|read / update| ST
