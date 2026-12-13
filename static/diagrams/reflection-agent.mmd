@@ -1,0 +1,6 @@
+flowchart LR
+    S([Start]) --> G[Generate<br/>draft answer]
+    G --> R[Reflect<br/>check against acceptance criteria]
+    R --> D{Good enough,<br/>or max retries hit?}
+    D -->|no: retry with feedback| G
+    D -->|yes| E([End])

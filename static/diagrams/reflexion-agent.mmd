@@ -1,0 +1,8 @@
+flowchart LR
+    S([Task]) --> A[Actor<br/>answer or take actions]
+    A <-->|call / result| T[Tools and environment]
+    A --> V{Evaluator<br/>pass, or max trials hit?}
+    V -->|yes| E([End])
+    V -->|no| R[Self-reflection<br/>what went wrong and what to change]
+    R --> M[(Memory<br/>past reflections)]
+    M -->|context for next trial| A
