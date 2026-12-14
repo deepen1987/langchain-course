@@ -8,6 +8,10 @@ class Reflection(BaseModel):
     superfluous: str = Field(description="Critique of what is superfluous")
 
 
+# AnswerQuestion is a Pydantic schema (not an executable tool on its own).
+    # bind_tools uses it to force structured output (answer, reflection, search_queries)
+    # in the LLM call; later, ToolNode in tool_executor.py maps the "AnswerQuestion"
+    # tool call name to `run_queries` to execute Tavily searches on `search_queries`.
 class AnswerQuestion(BaseModel):
     """Answer the question."""
 
