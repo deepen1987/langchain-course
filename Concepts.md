@@ -93,6 +93,8 @@ Designing the input so the output is reliable.
 | **Agentic RAG** | The agent decides when and how to retrieve | Flexible; latency and cost vary |
 | **Hybrid RAG** | Fixed pipeline plus steps such as query rewriting, retrieval checks and answer checks, often looping | In between; good for ambiguous queries |
 
+In practice, "Agentic RAG" is often used broadly for both tool-calling agents and graph-based control-flow RAG (Adaptive routing + Corrective RAG + Self-RAG; see [Agentic RAG](#124-agentic-rag)).
+
 ### 6.2 Store (indexing)
 
 Load → Split → Embed → Store
@@ -193,6 +195,7 @@ The chat returns interface components, not only text.
 A model grades another model's output against a rubric.
 
 - Used for evals, guardrails and retry decisions.
+- Also used as runtime control-flow gates in RAG (document relevance, groundedness and answer checks via structured output; see [Agentic RAG](#124-agentic-rag)).
 - Give clear criteria, and check the judge against human labels.
 
 **Open question:** can decision models like **Jev** handle tool calling and agentic RAG retrieval decisions?
@@ -211,7 +214,7 @@ One prompt, one response: summarize, classify, extract, translate.
 2-Step RAG: document Q&A, support bots, documentation search.
 
 ### 11.4 Agentic RAG Apps
-The agent chooses sources, rewrites queries and retrieves again if the results are weak.
+The agent routes between sources (e.g. vector store vs. web search), grades retrieved context, rewrites queries and retries if the results or draft answer are weak (see [Agentic RAG](#124-agentic-rag)).
 
 ### 11.5 Agent + Vector Store
 The vector store acts as long-term memory or a knowledge tool.
@@ -268,6 +271,18 @@ Reflection plus **memory** and **external feedback**: the agent writes down what
 - **Use when:** there is a real feedback signal, such as failing tests or missing facts.
 
 ![Reflexion agent](static/diagrams/reflexion-agent.png)
+
+### 12.4 Agentic RAG
+
+Combines RAG with routing and self-correction loops so the graph checks its own inputs and outputs instead of trusting a single retrieval pass.
+
+- **Adaptive routing:** route the query to the best source (local vector store vs. web search) before retrieving.
+- **Corrective RAG (CRAG):** grade retrieved chunks for relevance; drop irrelevant ones and fall back to web search when context is weak.
+- **Self-RAG:** check the draft answer for **hallucinations** (grounded in retrieved facts?) and **usefulness** (answers the question?), retrying or searching again if either fails.
+- **LangGraph course version:** `route_question` → `retrieve` → `grade_documents` → optional `websearch` → `generate` → `hallucination_grader` (retry `generate`) and `answer_grader` (fall back to `websearch` or end), using structured-output LLM graders on conditional edges.
+- **Trade-off:** higher accuracy and grounding at the cost of extra LLM calls (router + one call per chunk graded + post-generation checks). Add a max-retry counter in state so loops cannot spin.
+
+![Agentic RAG](static/diagrams/agentic-rag.png)
 
 ---
 

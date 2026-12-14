@@ -1,0 +1,13 @@
+flowchart LR
+    S([Question]) --> RT{Route query}
+    RT -->|vectorstore| R[Retrieve<br/>vector store]
+    RT -->|web search| W[Web search<br/>Tavily]
+    R --> GD[Grade documents<br/>filter irrelevant]
+    GD -->|any irrelevant| W
+    GD -->|all relevant| G[Generate<br/>draft answer]
+    W --> G
+    G --> HG{Grounded in<br/>documents?}
+    HG -->|no: hallucinated| G
+    HG -->|yes| AG{Answers<br/>question?}
+    AG -->|no: not useful| W
+    AG -->|yes| E([End])
