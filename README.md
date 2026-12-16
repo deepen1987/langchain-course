@@ -10,7 +10,7 @@ This course is designed to teach you how to QUICKLY harness the power of the Lan
 [![Twitter Follow](https://img.shields.io/twitter/follow/EdenMarco177?style=social)](https://twitter.com/EdenMarco177)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[![udemy](https://img.shields.io/badge/LangChain%20Udemy%20Course%20Coupon%20%2412.99-brightgreen)](https://www.udemy.com/course/langchain/?couponCode=JULY-2026)
+[![udemy](https://img.shields.io/badge/LangChain%20Udemy%20Course%20Coupon%20%2414.99-brightgreen)](https://www.udemy.com/course/langchain/?couponCode=DEC-2026)
 
 
 
@@ -21,18 +21,18 @@ This course takes you through building 7 real-world AI agent projects, from simp
 | Project | Type | Description |
 |---------|------|-------------|
 | 👋 [LangChain Hello World](https://github.com/emarco177/langchain-course/tree/project/hello-world) | Branch (`project/hello-world`) | Your first AI agent - basic structure and LLM integration |
-| 🔎  [Modern Search Agent](https://github.com/emarco177/ice_breaker/tree/project/search-agent) | Branch (`project/search-agent`) | Build search agents using LangChain v.1's `create_agent` interface with custom tools, Tavily integration, and structured outputs |
+| 🔎  [Modern Search Agent](https://github.com/emarco177/langchain-course/tree/project/search-agent) | Branch (`project/search-agent`) | Build search agents using LangChain v.1's `create_agent` interface with custom tools, Tavily integration, and structured outputs |
 | 🧠 [Agents Under The Hood](https://github.com/emarco177/langchain-course/tree/project/agents-under-the-hood) | Branch (`project/agents-under-the-hood`) | Understanding reasoning and acting patterns in AI agents |
 | 📄 [RAG Gist](https://github.com/emarco177/langchain-course/tree/project/rag-gist) | Branch (`project/rag-gist`) | The gist of retrieval-augmented generation |
+| ⚡ [System One Models](https://github.com/emarco177/langchain-course/tree/project/system-one-models) | Branch (`project/system-one-models`) | Fast, calibrated harness decisions with Jev: model routing and auto-mode tool gating middleware |
 | 📚 [Documentation Helper](https://github.com/emarco177/documentation-helper) | External Repo | Intelligent documentation assistant |
-| 💻 [Code Interpreter](https://github.com/emarco177/langchain-course/tree/project/code-interpreter) | Branch (`project/code-interpreter`) | AI-powered code execution and analysis |
 | 🪞 [Reflection Agent](https://github.com/emarco177/langgraph-course/tree/project/reflection-agent) | External Repo | Self-improving agent with reflection and critique capabilities |
 | 🔄 [Reflexion Agent](https://github.com/emarco177/langgraph-course/tree/project/reflexion-agent) | External Repo | Advanced self-correcting agent using reflexion techniques |
 | 🤖 [Agentic RAG](https://github.com/emarco177/langgraph-course/tree/project/agentic-rag) | External Repo | Advanced retrieval-augmented generation system |
 
 ## 📚 Course Highlights 
 
-- **7 Complete Projects** - From beginner to advanced implementations including Ice Breaker, Documentation Helper, and Code Interpreter
+- **7 Complete Projects** - From beginner to advanced implementations including Search Agent, Documentation Helper, and Agentic RAG
 - **Real-World Applications** - Build agents that solve actual problems with live APIs
 - **Modern Tech Stack** - LangChain v0.3+, LangGraph, Pinecone, FAISS, Streamlit
 - **Practical Skills** - Learn RAG, vector databases, prompt engineering, and agent workflows
@@ -42,7 +42,7 @@ This course takes you through building 7 real-world AI agent projects, from simp
 
 ### Phase 1: Foundations
 1. **Hello World Chain** - Basic agent structure and LLM integration
-2. **Code Interpreter** - Tool calling and code execution capabilities
+2. **Search Agent** - Tool calling with `create_agent`, Tavily and structured outputs
 
 ### Phase 2: Real-World Applications
 3. **Ice Breaker** - Data collection and social media integration
@@ -58,7 +58,7 @@ This course takes you through building 7 real-world AI agent projects, from simp
 - **This is not a beginner course** - Basic software engineering concepts needed
 - Familiarity with: git, Python, environment variables, classes, testing and debugging
 - Python 3.10+
-- Any Python package manager (uv, poetry, pipenv) - but NOT conda!
+- [uv](https://docs.astral.sh/uv/) package manager (the course uses uv for all setup commands)
 - Access to an LLM (can be open source via Ollama, or cloud providers like OpenAI, Anthropic, Gemini)
 - No Machine Learning experience needed
 
@@ -78,8 +78,8 @@ This course takes you through building 7 real-world AI agent projects, from simp
    uv sync
    uv run python main.py
    
-   # Progress to Code Interpreter
-   git checkout project/code-interpreter
+   # Progress to the Search Agent
+   git checkout project/search-agent
    uv sync
    uv run python main.py
    ```
@@ -87,8 +87,8 @@ This course takes you through building 7 real-world AI agent projects, from simp
    **For external repository projects:**
    ```bash
    # Clone specific project repositories
-   git clone https://github.com/emarco177/ice_breaker
-   cd ice_breaker
+   git clone https://github.com/emarco177/langchain-course
+   cd langchain-course
    # Follow project-specific setup instructions
    ```
 
@@ -98,7 +98,6 @@ This course takes you through building 7 real-world AI agent projects, from simp
    - Checkout previous commits to understand the development process
 
 **External Projects:**
-- [Ice Breaker](https://github.com/emarco177/ice_breaker) - Social media profile analyzer
 - [Medium Analyzer](https://github.com/emarco177/blog-analyzer) - Content analysis and insights generator
 - [Documentation Helper](https://github.com/emarco177/documentation-helper) - AI documentation assistant
 - [Reflection Agent](https://github.com/emarco177/langgraph-course/tree/project/reflection-agent) - Self-improving agent with reflection and critique capabilities
