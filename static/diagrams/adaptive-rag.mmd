@@ -1,0 +1,7 @@
+flowchart TD
+    Q[Question] --> R{Route question}
+    R -->|Knowledge base| V[Retrieve from vector store]
+    R -->|Current or external information| W[Search the web]
+    V --> C[Prepare retrieved context]
+    W --> C
+    C --> A[Generate answer]

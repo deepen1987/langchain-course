@@ -1,0 +1,13 @@
+flowchart TD
+    Q[Question] --> D{Need retrieval?}
+    D -->|Yes| R[Retrieve evidence]
+    D -->|No| G[Draft answer]
+    R --> E{Evidence relevant and useful?}
+    E -->|No| R2[Try another query or source]
+    R2 --> R
+    E -->|Yes| G
+    G --> S{Supported and answers question?}
+    S -->|Yes| A[Return answer]
+    S -->|Needs correction| U[Revise answer]
+    U --> G
+    S -->|No reliable support| X[Abstain or explain limitation]

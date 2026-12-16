@@ -91,7 +91,25 @@ Designing the input so the output is reliable.
 |------|--------------|-----------|
 | **2-Step RAG** | Always retrieve, then generate | Simple, fast, predictable; not flexible |
 | **Agentic RAG** | The agent decides when and how to retrieve | Flexible; latency and cost vary |
-| **Hybrid RAG** | Fixed pipeline plus steps such as query rewriting, retrieval checks and answer checks, often looping | In between; good for ambiguous queries |
+| **Adaptive RAG** | Routes each question to a retrieval strategy, such as a vector store or web search | Uses different sources when appropriate; routing adds a model call |
+| **Self-RAG** | Evaluates retrieved evidence and/or its draft answer, then revises, retrieves again or abstains when needed | Can improve grounding; adds grading calls and may need retries |
+| **Corrective RAG (CRAG)** | Grades retrieved documents and supplements weak or irrelevant retrieval with another source, often web search | Recovers from poor retrieval; adds retrieval and grading work |
+
+These labels describe different design choices and can overlap. **Adaptive RAG** is about choosing whether and where to retrieve. **Self-RAG** is about evaluating evidence and the answer during generation. A pipeline that grades retrieved documents and falls back to web search is often described as corrective RAG; answer-grounding checks and retries add self-correction, but are not by themselves the full Self-RAG method that uses explicit reflection signals to decide whether to retrieve, use evidence or revise.
+
+In this project, the router selects the vector store or web search (Adaptive RAG). Retrieved documents are graded, and weak retrieval triggers web search; generated answers are checked for grounding and relevance (corrective/self-corrective steps). Describe it as a full **Self-RAG** implementation only if it also implements the Self-RAG reflection and retrieval decisions intended by that method.
+
+#### Adaptive RAG
+
+The system chooses a retrieval path based on the question. The routes and retrieval strategies depend on the application.
+
+![Adaptive RAG](static/diagrams/adaptive-rag.png)
+
+#### Self-RAG
+
+The system reflects on the need for retrieval, the quality of evidence and the draft answer. It can retrieve again, revise or abstain based on those checks.
+
+![Self-RAG](static/diagrams/self-rag.png)
 
 ### 6.2 Store (indexing)
 
