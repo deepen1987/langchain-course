@@ -91,9 +91,25 @@ Designing the input so the output is reliable.
 |------|--------------|-----------|
 | **2-Step RAG** | Always retrieve, then generate | Simple, fast, predictable; not flexible |
 | **Agentic RAG** | The agent decides when and how to retrieve | Flexible; latency and cost vary |
-| **Hybrid RAG** | Fixed pipeline plus steps such as query rewriting, retrieval checks and answer checks, often looping | In between; good for ambiguous queries |
+| **Adaptive RAG** | Routes each question to a retrieval strategy, such as a vector store or web search | Uses different sources when appropriate; routing adds a model call |
+| **Self-RAG** | Evaluates retrieved evidence and/or its draft answer, then revises, retrieves again or abstains when needed | Can improve grounding; adds grading calls and may need retries |
+| **Corrective RAG (CRAG)** | Grades retrieved documents and supplements weak or irrelevant retrieval with another source, often web search | Recovers from poor retrieval; adds retrieval and grading work |
 
-In practice, "Agentic RAG" is often used broadly for both tool-calling agents and graph-based control-flow RAG (Adaptive routing + Corrective RAG + Self-RAG; see [Agentic RAG](#124-agentic-rag)).
+These labels describe different design choices and can overlap. **Adaptive RAG** is about choosing whether and where to retrieve. **Self-RAG** is about evaluating evidence and the answer during generation. A pipeline that grades retrieved documents and falls back to web search is often described as corrective RAG; answer-grounding checks and retries add self-correction, but are not by themselves the full Self-RAG method that uses explicit reflection signals to decide whether to retrieve, use evidence or revise.
+
+In this project, the router selects the vector store or web search (Adaptive RAG). Retrieved documents are graded, and weak retrieval triggers web search; generated answers are checked for grounding and relevance (corrective/self-corrective steps). Describe it as a full **Self-RAG** implementation only if it also implements the Self-RAG reflection and retrieval decisions intended by that method.
+
+#### Adaptive RAG
+
+The system chooses a retrieval path based on the question. The routes and retrieval strategies depend on the application.
+
+![Adaptive RAG](static/diagrams/adaptive-rag.png)
+
+#### Self-RAG
+
+The system reflects on the need for retrieval, the quality of evidence and the draft answer. It can retrieve again, revise or abstain based on those checks.
+
+![Self-RAG](static/diagrams/self-rag.png)
 
 ### 6.2 Store (indexing)
 
@@ -195,7 +211,6 @@ The chat returns interface components, not only text.
 A model grades another model's output against a rubric.
 
 - Used for evals, guardrails and retry decisions.
-- Also used as runtime control-flow gates in RAG (document relevance, groundedness and answer checks via structured output; see [Agentic RAG](#124-agentic-rag)).
 - Give clear criteria, and check the judge against human labels.
 
 **Open question:** can decision models like **Jev** handle tool calling and agentic RAG retrieval decisions?
@@ -214,7 +229,7 @@ One prompt, one response: summarize, classify, extract, translate.
 2-Step RAG: document Q&A, support bots, documentation search.
 
 ### 11.4 Agentic RAG Apps
-The agent routes between sources (e.g. vector store vs. web search), grades retrieved context, rewrites queries and retries if the results or draft answer are weak (see [Agentic RAG](#124-agentic-rag)).
+The agent chooses sources, rewrites queries and retrieves again if the results are weak.
 
 ### 11.5 Agent + Vector Store
 The vector store acts as long-term memory or a knowledge tool.
@@ -271,18 +286,6 @@ Reflection plus **memory** and **external feedback**: the agent writes down what
 - **Use when:** there is a real feedback signal, such as failing tests or missing facts.
 
 ![Reflexion agent](static/diagrams/reflexion-agent.png)
-
-### 12.4 Agentic RAG
-
-Combines RAG with routing and self-correction loops so the graph checks its own inputs and outputs instead of trusting a single retrieval pass.
-
-- **Adaptive routing:** route the query to the best source (local vector store vs. web search) before retrieving.
-- **Corrective RAG (CRAG):** grade retrieved chunks for relevance; drop irrelevant ones and fall back to web search when context is weak.
-- **Self-RAG:** check the draft answer for **hallucinations** (grounded in retrieved facts?) and **usefulness** (answers the question?), retrying or searching again if either fails.
-- **LangGraph course version:** `route_question` → `retrieve` → `grade_documents` → optional `websearch` → `generate` → `hallucination_grader` (retry `generate`) and `answer_grader` (fall back to `websearch` or end), using structured-output LLM graders on conditional edges.
-- **Trade-off:** higher accuracy and grounding at the cost of extra LLM calls (router + one call per chunk graded + post-generation checks). Add a max-retry counter in state so loops cannot spin.
-
-![Agentic RAG](static/diagrams/agentic-rag.png)
 
 ---
 

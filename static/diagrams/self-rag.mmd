@@ -1,0 +1,12 @@
+flowchart LR
+    Q[Question] --> D{Need retrieval?}
+    D -->|Yes| R[Retrieve evidence]
+    D -->|No| G[Draft answer]
+    R --> E{Evidence useful?}
+    E -->|No, retry| R
+    E -->|Yes| G
+    G --> S{Grounded and relevant?}
+    S -->|Yes| A[Return answer]
+    S -->|Needs correction| U[Revise answer]
+    U --> G
+    S -->|No support| X[Abstain]

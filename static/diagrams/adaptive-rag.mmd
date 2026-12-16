@@ -1,0 +1,7 @@
+flowchart LR
+    Q[Question] --> R{Route question}
+    R -->|Knowledge base| V[Retrieve from vector store]
+    R -->|Current or external information| W[Search the web]
+    V --> C[Prepare context]
+    W --> C
+    C --> A[Generate answer]
