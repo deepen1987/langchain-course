@@ -18,6 +18,8 @@ My working glossary for LLM apps and agents. It grows over time.
 12. [Agent](#12-agent)
 13. [MCP (Model Context Protocol)](#13-mcp-model-context-protocol)
 
+See also: [LangChain vs Microsoft Agent Framework (MAF)](LangChain-vs-MAF.md)
+
 ---
 
 ## 1. LLM Fundamentals
