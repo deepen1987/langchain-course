@@ -16,6 +16,7 @@ My working glossary for LLM apps and agents. It grows over time.
 10. [Generative UI (Chat)](#10-generative-ui-chat)
 11. [Applications](#11-applications)
 12. [Agent](#12-agent)
+13. [MCP (Model Context Protocol)](#13-mcp-model-context-protocol)
 
 ---
 
@@ -194,6 +195,9 @@ Getting live web content into an agent.
 - **Scrape / extract:** turn one page into clean text or Markdown.
 - **Crawl / map:** follow links across a site.
 - **Browser automation:** for pages that need JavaScript or interaction (e.g. Playwright).
+- **Site guides for LLMs** ([llmstxt.org](https://llmstxt.org)):
+  - **`llms.txt`:** a Markdown file at a site's root or subpath with a short, curated list of a site's key pages for LLMs. A proposal, not a formal standard.
+  - **`llms-full.txt`:** a non-spec convention where the full docs are in one file, for pasting into a prompt.
 - **Cautions:** respect `robots.txt` and site terms; treat page text as untrusted, since it can carry prompt injection.
 
 ## 10. Generative UI (Chat)
@@ -286,6 +290,42 @@ Reflection plus **memory** and **external feedback**: the agent writes down what
 - **Use when:** there is a real feedback signal, such as failing tests or missing facts.
 
 ![Reflexion agent](static/diagrams/reflexion-agent.png)
+
+## 13. MCP (Model Context Protocol)
+
+An open protocol that lets AI apps connect to tools and data through one standard interface, instead of a custom integration per tool ([modelcontextprotocol.io](https://modelcontextprotocol.io)). Think of it as a USB-C port for LLM apps.
+
+**Architecture**
+- **Host:** the AI app the user runs (Claude Desktop, Claude Code, an IDE, your own agent).
+- **Client:** lives inside the host and keeps one connection to one server.
+- **Server:** a program that exposes capabilities, either local or remote.
+- Messages use **JSON-RPC 2.0**. A connection starts with a handshake where both sides declare what they support.
+
+**What a server exposes (primitives)**
+- **Tools:** functions the model can call (search, query a DB, create a ticket). Model-controlled.
+- **Resources:** read-only data identified by a URI (files, records, docs). Application-controlled.
+- **Prompts:** reusable prompt templates the user can pick. User-controlled.
+
+**What a client can offer back**
+- **Sampling:** the server asks the host's model for a completion.
+- **Roots:** the host tells the server which files or directories it may work in.
+- **Elicitation:** the server asks the user for more input.
+
+**Transports**
+- **stdio:** the host launches the server as a local subprocess. Simple, good for local tools.
+- **Streamable HTTP:** a remote server over HTTP, usually with OAuth-based authorization.
+
+**With agents and LangChain**
+- MCP tools are discovered at runtime (`tools/list`) and called like any other tool (`tools/call`), so an agent can use them without custom glue code.
+- `langchain-mcp-adapters` converts MCP tools into LangChain tools, so a ReAct agent or LangGraph graph can use them. `MultiServerMCPClient` connects to several servers at once.
+- **Function calling vs MCP:** function calling is how a model asks to run a tool. MCP standardizes where the tools come from and how they are described and run.
+
+**Debugging**
+- **[MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector):** an interactive developer tool for testing and debugging MCP servers, where you can connect to one and list and call its tools, resources and prompts without a full host app. Source code: [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector).
+
+**Cautions**
+- Tool descriptions and results are untrusted input and can carry prompt injection.
+- Install only servers you trust, give them least privilege, and keep a human approval step for risky actions.
 
 ---
 
